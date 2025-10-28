@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}{{ listing.title }} - AirbnbClone{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('home') }}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('listings') }}">Listings</a></li>
+            <li class="breadcrumb-item active">{{ listing.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Image Gallery -->
+            <div class="mb-4">
+                <img src="{{ listing.image }}" alt="{{ listing.title }}" class="img-fluid rounded" style="width: 100%; height: 400px; object-fit: cover;">
+            </div>
+
+            <!-- Listing Details -->
+            <div class="listing-details">
+                <h1 class="mb-3">{{ listing.title }}</h1>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <p class="text-muted mb-2">
+                            <i class="fas fa-map-marker-alt"></i> {{ listing.location }}
+                        </p>
+                        <div class="listing-rating mb-2">
+                            <i class="fas fa-star"></i> {{ listing.rating }} ({{ listing.reviews }} reviews)
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <h3 class="listing-price mb-0">${{ listing.price }}/night</h3>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <h4>About this place</h4>
+                    <p>{{ listing.description }}</p>
+                </div>
+
+                <!-- Amenities -->
+                <div class="mb-4">
+                    <h4>Amenities</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-wifi text-primary"></i> WiFi</li>
+                                <li><i class="fas fa-car text-primary"></i> Parking</li>
+                                <li><i class="fas fa-utensils text-primary"></i> Kitchen</li>
+                                <li><i class="fas fa-tv text-primary"></i> TV</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-snowflake text-primary"></i> Air Conditioning</li>
+                                <li><i class="fas fa-swimming-pool text-primary"></i> Pool</li>
+                                <li><i class="fas fa-dumbbell text-primary"></i> Gym</li>
+                                <li><i class="fas fa-paw text-primary"></i> Pet Friendly</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Host Information -->
+                <div class="mb-4">
+                    <h4>Meet your host</h4>
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-user fa-lg"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-1">{{ listing.host }}</h5>
+                            <p class="text-muted mb-0">Superhost</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Sidebar -->
+        <div class="col-lg-4">
+            <div class="booking-card bg-white p-4 rounded shadow-sm sticky-top" style="top: 20px;">
+                <div class="text-center mb-3">
+                    <h3 class="listing-price">${{ listing.price }}</h3>
+                    <p class="text-muted">per night</p>
+                </div>
+
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Check-in</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Check-out</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Guests</label>
+                        <select class="form-select">
+                            <option>1 guest</option>
+                            <option>2 guests</option>
+                            <option>3 guests</option>
+                            <option>4 guests</option>
+                        </select>
+                    </div>
+                    
+                    {% if session.user %}
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            Reserve
+                        </button>
+                        <button type="button" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-heart"></i> Save to Wishlist
+                        </button>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary w-100 mb-3">
+                            Login to Book
+                        </a>
+                    {% endif %}
+                </form>
+
+                <div class="text-center mt-3">
+                    <small class="text-muted">
+                        <i class="fas fa-shield-alt"></i> You won't be charged yet
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h4>Reviews</h4>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="review-card bg-white p-3 rounded">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Sarah M.</h6>
+                                <small class="text-muted">March 2024</small>
+                            </div>
+                        </div>
+                        <div class="listing-rating mb-2">
+                            <i class="fas fa-star"></i> 5.0
+                        </div>
+                        <p class="mb-0">"Amazing place! Clean, comfortable, and great location."</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="review-card bg-white p-3 rounded">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">John D.</h6>
+                                <small class="text-muted">February 2024</small>
+                            </div>
+                        </div>
+                        <div class="listing-rating mb-2">
+                            <i class="fas fa-star"></i> 4.8
+                        </div>
+                        <p class="mb-0">"Perfect for a weekend getaway. Highly recommended!"</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="review-card bg-white p-3 rounded">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Emma L.</h6>
+                                <small class="text-muted">January 2024</small>
+                            </div>
+                        </div>
+                        <div class="listing-rating mb-2">
+                            <i class="fas fa-star"></i> 4.9
+                        </div>
+                        <p class="mb-0">"Beautiful property with excellent amenities. Will definitely return!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
